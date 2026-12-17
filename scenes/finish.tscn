@@ -1,32 +1,199 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=20 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/kaykit_city_builder/car_sedan.gltf" id="1_sedan"]
+[ext_resource type="PackedScene" path="res://assets/kaykit_forest/Tree_1_A_Color1.gltf" id="2_tree_round"]
+[ext_resource type="PackedScene" path="res://assets/kaykit_forest/Tree_4_A_Color1.gltf" id="3_tree_tall"]
+[ext_resource type="FontFile" path="res://assets/font_m5x7/m5x7.ttf" id="4_font"]
+[ext_resource type="AudioStream" path="res://assets/obsydianx_interface_sfx/confirm_style_2_001.ogg" id="5_win"]
+
+[sub_resource type="ProceduralSkyMaterial" id="S1"]
+sky_top_color = Color(0.32, 0.5, 0.82, 1)
+sky_horizon_color = Color(0.78, 0.82, 0.9, 1)
+ground_bottom_color = Color(0.22, 0.3, 0.2, 1)
+ground_horizon_color = Color(0.7, 0.76, 0.72, 1)
+
+[sub_resource type="Sky" id="S2"]
+sky_material = SubResource("S1")
 
 [sub_resource type="Environment" id="R1"]
-background_mode = 1
-ambient_light_source = 2
+background_mode = 2
+sky = SubResource("S2")
+ambient_light_source = 3
 ambient_light_energy = 0.55
-ambient_light_color = Color(0.62, 0.66, 0.72, 1)
+tonemap_mode = 2
+tonemap_white = 1.4
+glow_enabled = true
+glow_intensity = 0.4
+adjustment_enabled = true
+adjustment_saturation = 1.2
+fog_enabled = true
+fog_light_color = Color(0.72, 0.78, 0.88, 1)
+fog_density = 0.01
+fog_sky_affect = 0.0
+
+[sub_resource type="StandardMaterial3D" id="M1"]
+albedo_color = Color(0.36, 0.6, 0.3, 1)
+roughness = 1.0
 
 [sub_resource type="BoxMesh" id="R2"]
-size = Vector3(10, 0.2, 10)
+material = SubResource("M1")
+size = Vector3(80, 0.2, 80)
+
 [sub_resource type="BoxShape3D" id="R3"]
-size = Vector3(10, 0.2, 10)
-[sub_resource type="BoxMesh" id="R4"]
-size = Vector3(1, 1, 1)
+size = Vector3(80, 0.2, 80)
+
+[sub_resource type="StandardMaterial3D" id="M2"]
+albedo_color = Color(0.678, 0.255, 0.871, 1)
+emission_enabled = true
+emission = Color(0.678, 0.255, 0.871, 1)
+emission_energy_multiplier = 0.15
+
+[sub_resource type="CylinderMesh" id="R4"]
+material = SubResource("M2")
+top_radius = 1.6
+bottom_radius = 1.7
+height = 0.6
+
+[sub_resource type="Gradient" id="G3"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="T1"]
+gradient = SubResource("G3")
+width = 32
+height = 32
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="M3"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = SubResource("T1")
+billboard_mode = 3
+billboard_keep_scale = true
+
+[sub_resource type="QuadMesh" id="R5"]
+material = SubResource("M3")
+size = Vector2(0.18, 0.18)
+
+[sub_resource type="Gradient" id="G2"]
+offsets = PackedFloat32Array(0, 0.33, 0.66, 1)
+colors = PackedColorArray(0.678, 0.255, 0.871, 1, 1, 0.84, 0.2, 1, 1, 1, 1, 1, 0.95, 0.3, 0.3, 1)
+
+[sub_resource type="StyleBoxFlat" id="B1"]
+content_margin_left = 18.0
+content_margin_top = 8.0
+content_margin_right = 18.0
+content_margin_bottom = 10.0
+bg_color = Color(0.137, 0.11, 0.216, 0.88)
+border_width_left = 6
+border_color = Color(0.678, 0.255, 0.871, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
 
 [node name="Follow" type="Node3D"]
+
 [node name="SunLamp" type="DirectionalLight3D" parent="."]
 rotation_degrees = Vector3(-48, 32, 0)
+light_color = Color(1, 0.96, 0.88, 1)
+light_energy = 1.2
+shadow_enabled = true
+
 [node name="SkyFill" type="WorldEnvironment" parent="."]
 environment = SubResource("R1")
+
 [node name="RigEye" type="Camera3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 8)
+transform = Transform3D(1, 0, 0, 0, 0.966, 0.259, 0, -0.259, 0.966, 0, 3.2, 7)
 current = true
+
 [node name="Deck" type="StaticBody3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+
 [node name="DeckMesh" type="MeshInstance3D" parent="Deck"]
 mesh = SubResource("R2")
+
 [node name="DeckHit" type="CollisionShape3D" parent="Deck"]
 shape = SubResource("R3")
+
 [node name="FinishMark" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
 mesh = SubResource("R4")
+
+[node name="Champion" parent="FinishMark" instance=ExtResource("1_sedan")]
+transform = Transform3D(2.6, 0, 1.5, 0, 3, 0, -1.5, 0, 2.6, 0, 0.5, 0)
+
+[node name="Confetti" type="CPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 0)
+amount = 120
+lifetime = 3.0
+mesh = SubResource("R5")
+emission_shape = 3
+emission_box_extents = Vector3(5, 0.2, 2)
+direction = Vector3(0, -1, 0)
+spread = 20.0
+gravity = Vector3(0, -1.5, 0)
+initial_velocity_min = 0.2
+initial_velocity_max = 0.6
+color_initial_ramp = SubResource("G2")
+
+[node name="TreeWest" parent="." instance=ExtResource("2_tree_round")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 0, -4)
+
+[node name="TreeEast" parent="." instance=ExtResource("3_tree_tall")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 0, -3.5)
+
+[node name="TreeBack" parent="." instance=ExtResource("3_tree_tall")]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, -2.5, 0, -7)
+
+[node name="TreeFar" parent="." instance=ExtResource("2_tree_round")]
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, 3, 0, -8)
+
+[node name="FinishWord" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.3, 0)
+pixel_size = 0.01
+modulate = Color(1, 1, 1, 1)
+outline_modulate = Color(0.137, 0.11, 0.216, 1)
+text = "Finish: two laps"
+font = ExtResource("4_font")
+font_size = 96
+outline_size = 20
+
+[node name="WinChime" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_win")
+volume_db = -10.0
+autoplay = true
+
+[node name="Board" type="CanvasLayer" parent="."]
+
+[node name="MadeWith" type="Label" parent="Board"]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -260.0
+offset_top = -44.0
+offset_right = -20.0
+offset_bottom = -12.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.86, 0.62, 0.98, 0.9)
+theme_override_colors/font_outline_color = Color(0.137, 0.11, 0.216, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_font_sizes/font_size = 32
+text = "Made with Blazium"
+horizontal_alignment = 2
+
+[node name="Banner" type="Label" parent="Board"]
+offset_left = 24.0
+offset_top = 20.0
+offset_right = 380.0
+offset_bottom = 76.0
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_font_sizes/font_size = 48
+theme_override_styles/normal = SubResource("B1")
+text = "Race complete"
